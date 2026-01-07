@@ -19,6 +19,16 @@ dependencies:
   shared_preferences: ^2.2.2
   cupertino_icons: ^1.0.8
   frame_sdk: ^0.0.7
+  url_launcher: ^6.2.5
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: "ic_launcher" # This generates the standard Android icon
+  ios: true
+  image_path: "assets/icons/SmartSense.png" # Path to your image
+  min_sdk_android: 21 # Required for newer Android versions
+  adaptive_icon_background: "#F2E3F8" # Optional: Your app's purple background color
+  adaptive_icon_foreground: "assets/icons/SmartSense.png" # The icon itself
 
 dependency_overrides:
   permission_handler: ^11.3.1
@@ -55,4 +65,9 @@ flutter:
     - assets/purple-glasses.png
     - assets/white-glasses.png
     - assets/code3.png
+    - assets/ENCANTO.png
+    - assets/DEOCAMPO.png
+    - assets/FALCO.png
+    - assets/SONCIO.png
     
+  

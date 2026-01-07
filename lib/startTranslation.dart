@@ -146,7 +146,7 @@ class _TranscriptionScreenState extends State<TranscriptionScreen> {
     if (!mounted) return;
 
     // Filter out system messages
-    if (message.contains("Vosk Ready")) {
+    if (message.contains("Ready")) {
       debugPrint("ℹ️ Ignored System Message: $message");
       return; 
     }

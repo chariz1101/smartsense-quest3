@@ -1,8 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:smartsense_quest3/main-interface.dart'; // Import the main interface
+import 'package:url_launcher/url_launcher.dart'; // REQUIRED: Add url_launcher to pubspec.yaml
 
 class AboutUsScreen extends StatelessWidget {
-  const AboutUsScreen({Key? key}) : super(key: key);
+  const AboutUsScreen({super.key});
+
+  // Helper method to launch URLs
+  Future<void> _launchUrl(String urlString) async {
+    final Uri url = Uri.parse(urlString);
+    try {
+      if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+        debugPrint('Could not launch $url');
+      }
+    } catch (e) {
+      debugPrint('Error launching URL: $e');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +61,8 @@ class AboutUsScreen extends StatelessWidget {
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 40.0),
-        child: SingleChildScrollView( // Added SingleChildScrollView for longer content
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -71,170 +85,80 @@ class AboutUsScreen extends StatelessWidget {
                     height: 1.5,
                   ),
                   children: [
+                    TextSpan(text: 'We are Group 3 of '),
                     TextSpan(
                         text:
-                            'We are Group 3 of '),
-                    TextSpan(
-                        text: 'Bachelor of Science in Computer Science (BSCS) 3-A (AI Specialization)',
+                            'Bachelor of Science in Computer Science (BSCS) 3-A (AI Specialization)',
                         style: TextStyle(fontWeight: FontWeight.bold)),
                     TextSpan(
-                        text: ', a team of four computer science students dedicated to developing innovative solutions that leverage artificial intelligence for social good. Our thesis, '),
+                        text:
+                            ', a team of four computer science students dedicated to developing innovative solutions that leverage artificial intelligence for social good. Our thesis, '),
                     TextSpan(
-                        text: 'SmartSense: Augmented Reality (AR) Glasses for Audio-Visual to Text Translation as an Assistive Tool for Deaf Individuals',
+                        text:
+                            'SmartSense: Augmented Reality (AR) Glasses for Audio-Visual to Text Translation as an Assistive Tool for Deaf Individuals',
                         style: TextStyle(fontWeight: FontWeight.bold)),
                     TextSpan(
-                        text: ', aims to bridge communication gaps for the deaf and hearing-impaired community by providing '),
+                        text:
+                            ', aims to bridge communication gaps for the deaf and hearing-impaired community by providing '),
                     TextSpan(
-                        text: 'transcription, empowering them to engage and communicate more effectively.',
+                        text:
+                            'transcription, empowering them to engage and communicate more effectively.',
                         style: TextStyle(fontWeight: FontWeight.bold)),
                   ],
                 ),
               ),
               const SizedBox(height: 32),
-              const Text(
-                'Development Team',
-                style: TextStyle(
-                  fontFamily: 'SmartSense',
-                  fontSize: 22,
-                  color: Color(0xFF49225B),
+              const Center(
+                child: Text(
+                  'Development Team',
+                  style: TextStyle(
+                    fontFamily: 'SmartSense',
+                    fontSize: 22,
+                    color: Color(0xFF49225B),
+                  ),
                 ),
               ),
-              const SizedBox(height: 16),
-              Center(
-                child: Column(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(8.0),
-                      child: Image.asset(
-                        'assets/code3.png', // Replace with your image path
-                        width: 100,
-                        height: 100,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Ethan Gabriel Soncio',
-                      style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 16,
-                        color: Color(0xFF49225B),
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const Text(
-                      'Lead Back- End Developer',
-                      style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 14,
-                        color: Color(0xFF49225B),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        IconButton(
-                          icon: const Icon(Icons.computer), // Replace with your icon
-                          color: const Color(0xFF49225B),
-                          onPressed: () {
-                            // Handle button press
-                          },
-                        ),
-                        const SizedBox(width: 8),
-                        IconButton(
-                          icon: const Icon(Icons.email), // Replace with your icon
-                          color: const Color(0xFF49225B),
-                          onPressed: () {
-                            // Handle button press
-                          },
-                        ),
-                        const SizedBox(width: 8),
-                        IconButton(
-                          icon: Image.asset('assets/icons/linkedin.png'),
-                          color: const Color(0xFF49225B),
-                          onPressed: () {
-                            // Handle button press
-                          },
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+              const SizedBox(height: 24),
+
+              // --- TEAM MEMBERS ---
+              
+              _buildTeamMember(
+                name: 'Mark Andrei Encanto',
+                role: 'Project Manager', 
+                imagePath: 'assets/ENCANTO.png',
+                githubUrl: 'https://github.com/Markndrei',
+                email: 'markandrei.encanto@wvsu.edu.ph',
+                linkedinUrl: 'www.linkedin.com/in/mark-andrei-encanto-962179351',
               ),
-              const SizedBox(height: 32),
-              const Text(
-                'Development Team', // Assuming another team member follows
-                style: TextStyle(
-                  fontFamily: 'SmartSense',
-                  fontSize: 22,
-                  color: Color(0xFF49225B),
-                ),
+
+              _buildTeamMember(
+                name: 'Cherilyn Marie Deocampo',
+                role: 'UI/UX Designer', 
+                imagePath: 'assets/DEOCAMPO.png',
+                githubUrl: 'https://github.com/chiichann',
+                email: 'cherilynmarie.deocampo@wvsu.edu.ph',
+                linkedinUrl: 'https://www.linkedin.com/in/cherilyn-marie-deocampo-464938337/',
               ),
-              const SizedBox(height: 16),
-              Center(
-                child: Column(
-                  children: [
-                    // Replace with your actual image asset
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(8.0),
-                      child: Image.asset(
-                        'assets/code3.png', // Replace with your image path
-                        width: 100,
-                        height: 100,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Chariz Dianne Falco',
-                      style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 16,
-                        color: Color(0xFF49225B),
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const Text(
-                      'Lead Mobile App Developer',
-                      style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 14,
-                        color: Color(0xFF49225B),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        IconButton(
-                          icon: const Icon(Icons.computer), // Replace with your icon
-                          color: const Color(0xFF49225B),
-                          onPressed: () {
-                            // Handle button press
-                          },
-                        ),
-                        const SizedBox(width: 8),
-                        IconButton(
-                          icon: const Icon(Icons.email), // Replace with your icon
-                          color: const Color(0xFF49225B),
-                          onPressed: () {
-                            // Handle button press
-                          },
-                        ),
-                        const SizedBox(width: 8),
-                        IconButton(
-                          icon: Image.asset('assets/icons/linkedin.png'), // Replace with your icon
-                          color: const Color(0xFF49225B),
-                          onPressed: () {
-                            // Handle button press
-                          },
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+
+              _buildTeamMember(
+                name: 'Chariz Dianne Falco',
+                role: 'Developer, Cloud Engineer',
+                imagePath: 'assets/FALCO.png',
+                githubUrl: 'https://github.com/chariz1101',
+                email: 'charizdianne.falco@wvsu.edu.ph',
+                linkedinUrl: 'https://linkedin.com',
               ),
+
+              _buildTeamMember(
+                name: 'Ethan Gabriel Soncio',
+                role: 'Developer, Cloud Analyst',
+                imagePath: 'assets/SONCIO.png',
+                githubUrl: 'https://github.com/Tzetha',
+                email: 'ethangabriel.soncio@wvsu.edu.ph',
+                linkedinUrl: 'https://www.linkedin.com/in/ethan-soncio-260816194/',
+              ),
+              
+              const SizedBox(height: 40), // Bottom padding for scrolling
             ],
           ),
         ),
@@ -252,6 +176,86 @@ class AboutUsScreen extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  // Helper widget to avoid repeating code for every member
+  Widget _buildTeamMember({
+    required String name,
+    required String role,
+    required String imagePath,
+    required String githubUrl,
+    required String email,
+    required String linkedinUrl,
+  }) {
+    return Column(
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8.0),
+          child: Image.asset(
+            imagePath,
+            width: 100,
+            height: 100,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) {
+              return Container(
+                width: 100,
+                height: 100,
+                color: Colors.grey[300],
+                child: const Icon(Icons.person, color: Colors.grey),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          name,
+          style: const TextStyle(
+            fontFamily: 'Manrope',
+            fontSize: 16,
+            color: Color(0xFF49225B),
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        Text(
+          role,
+          style: const TextStyle(
+            fontFamily: 'Manrope',
+            fontSize: 14,
+            color: Color(0xFF49225B),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // GitHub Button
+            IconButton(
+              icon: const Icon(Icons.computer), // Represents GitHub/Portfolio
+              color: const Color(0xFF49225B),
+              tooltip: 'GitHub / Portfolio',
+              onPressed: () => _launchUrl(githubUrl),
+            ),
+            const SizedBox(width: 8),
+            // Email Button
+            IconButton(
+              icon: const Icon(Icons.email),
+              color: const Color(0xFF49225B),
+              tooltip: 'Send Email',
+              onPressed: () => _launchUrl('mailto:$email'),
+            ),
+            const SizedBox(width: 8),
+            // LinkedIn Button
+            IconButton(
+              icon: Image.asset('assets/icons/linkedin.png', width: 24, height: 24),
+              color: const Color(0xFF49225B),
+              tooltip: 'LinkedIn',
+              onPressed: () => _launchUrl(linkedinUrl),
+            ),
+          ],
+        ),
+        const SizedBox(height: 32), // Spacing between members
+      ],
     );
   }
 }
